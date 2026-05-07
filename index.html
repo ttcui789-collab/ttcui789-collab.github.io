@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tingting Cui | Academic Homepage</title>
+  <style>
+    :root {
+      --bg: #f7f8f5;
+      --paper: #ffffff;
+      --ink: #1f2933;
+      --muted: #65717f;
+      --accent: #647c70;
+      --accent-soft: #e5ebe6;
+      --line: #dfe5df;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 22px 70px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 32px;
+      align-items: stretch;
+      margin-bottom: 28px;
+    }
+
+    .hero-card,
+    .side-card,
+    section {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 16px 36px rgba(31, 41, 51, 0.06);
+    }
+
+    .hero-card {
+      padding: 42px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 46px;
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+    }
+
+    .title {
+      margin-top: 12px;
+      font-size: 18px;
+      color: var(--muted);
+    }
+
+    .summary {
+      margin-top: 26px;
+      font-size: 17px;
+      max-width: 760px;
+    }
+
+    .actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .button.primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .side-card {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #e7ece8, #f3f5f1);
+      border: 1px dashed #b7c3bb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+    }
+
+    .contact-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 14px;
+    }
+
+    .contact-list li {
+      margin-bottom: 10px;
+      color: var(--muted);
+    }
+
+    section {
+      padding: 32px 38px;
+      margin-top: 22px;
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      margin: 20px 0 6px;
+      font-size: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .mini-card {
+      padding: 20px;
+      border-radius: 16px;
+      background: #fbfcfa;
+      border: 1px solid var(--line);
+    }
+
+    .mini-card p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      display: inline-flex;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      border-left: 3px solid var(--accent-soft);
+      padding-left: 16px;
+    }
+
+    .time {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .pub-list {
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    .pub-list li {
+      margin-bottom: 14px;
+    }
+
+    .pub-title {
+      font-weight: 700;
+    }
+
+    .journal {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 820px) {
+      .hero,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card,
+      section {
+        padding: 28px;
+      }
+
+      h1 {
+        font-size: 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="hero">
+      <div class="hero-card">
+        <div class="eyebrow">Academic Homepage</div>
+        <h1>Tingting Cui</h1>
+        <div class="title">Postdoctoral Fellow / Research Fellow · National University of Singapore</div>
+        <p class="summary">
+          I am a postdoctoral researcher working at the interface of chemical biology, bionanomaterials, and biomedicine. My research focuses on the design of functional biomaterials and nanomedicine platforms for tumor immunotherapy, postoperative cancer therapy, and the regulation of cancer stem cell–associated malignancy.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="mailto:ttcui@nus.edu.sg">Contact by Email</a>
+          <a class="button" href="#publications">Selected Publications</a>
+          <a class="button" href="#research">Research Interests</a>
+        </div>
+      </div>
+
+      <aside class="side-card">
+        <div class="photo-placeholder">
+          Photo placeholder<br />Replace with a professional portrait
+        </div>
+        <ul class="contact-list">
+          <li><strong>Current affiliation</strong><br />National University of Singapore</li>
+          <li><strong>Email</strong><br /><a href="mailto:ttcui@nus.edu.sg">ttcui@nus.edu.sg</a></li>
+          <li><strong>Location</strong><br />Singapore</li>
+        </ul>
+      </aside>
+    </div>
+
+    <section id="research">
+      <h2>Research Interests</h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h3>Bionanomaterials and Chemical Biology</h3>
+          <p>Design of biohybrid and functional nanomaterials to interface with complex biological systems.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Tumor Immunotherapy</h3>
+          <p>Development of nanoscale strategies to regulate immune responses and improve therapeutic outcomes in cancer.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Cancer Stem Cell Regulation</h3>
+          <p>Investigation of material-enabled approaches to modulate cancer stemness and suppress recurrence.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Postoperative Cancer Therapy</h3>
+          <p>Construction of local therapeutic platforms for residual tumor control after surgical intervention.</p>
+        </div>
+      </div>
+      <div class="tag-row">
+        <span class="tag">Nanomedicine</span>
+        <span class="tag">Tumor Immunology</span>
+        <span class="tag">Biohybrid Materials</span>
+        <span class="tag">Cancer Stem Cells</span>
+        <span class="tag">Postoperative Therapy</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education and Research Experience</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="time">Dec 2023 – Present</div>
+          <h3>Research Fellow / Postdoctoral Fellow</h3>
+          <p>National University of Singapore<br />Supervisors: Prof. Xiaoyuan Chen and Prof. Jingjing Zhang</p>
+        </div>
+        <div class="timeline-item">
+          <div class="time">Sep 2017 – Nov 2022</div>
+          <h3>Doctor of Science in Inorganic Chemistry</h3>
+          <p>University of Science and Technology of China<br />Supervisor: Prof. Xiaogang Qu</p>
+        </div>
+        <div class="timeline-item">
+          <div class="time">Sep 2013 – Jun 2017</div>
+          <h3>Bachelor of Science in Materials Chemistry</h3>
+          <p>Northwest University</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="publications">
+      <h2>Selected Publications</h2>
+      <ol class="pub-list">
+        <li><span class="pub-title">A biohybrid chiral hydrogel enhances preclinical postoperative glioblastoma therapy by multi-pronged inhibition of tumor stemness.</span> <span class="journal">Nature Nanotechnology</span>, 2026, 21, 140–155.</li>
+        <li><span class="pub-title">Glycoconjugated metallohelices eliminate cancer stem-like cells via modulating G-Quadruplex surrounding transcriptional start site of Sox2 gene.</span> <span class="journal">Angewandte Chemie International Edition</span>, 2025, 64, e202503488.</li>
+        <li><span class="pub-title">Current progress in the regulation of endogenous molecules for enhanced chemodynamic therapy.</span> <span class="journal">Chemical Science</span>, 2024, 15, 9915–9926.</li>
+        <li><span class="pub-title">Chirality-dependent reprogramming of macrophages by chiral nanozymes.</span> <span class="journal">Angewandte Chemie International Edition</span>, 2023, 62, e202307076.</li>
+        <li><span class="pub-title">A neutrophil mimicking metal-porphyrin-based nanodevice loaded with porcine pancreatic elastase for cancer therapy.</span> <span class="journal">Nature Communications</span>, 2023, 14, 1974.</li>
+        <li><span class="pub-title">A topologically engineered gold island for programmed in vivo stem cell manipulation.</span> <span class="journal">Angewandte Chemie International Edition</span>, 2022, 61, e202113103.</li>
+        <li><span class="pub-title">Engineering amyloid aggregation as a new way to eliminate cancer stem cells by the disruption of iron homeostasis.</span> <span class="journal">Nano Letters</span>, 2021, 21, 7379–7387.</li>
+        <li><span class="pub-title">Self-propelled active photothermal nanoswimmer for deep-layered elimination of biofilm in vivo.</span> <span class="journal">Nano Letters</span>, 2020, 20, 7350–7358.</li>
+        <li><span class="pub-title">A sequential target-responsive nanocarrier with enhanced tumor penetration and neighboring effect in vivo.</span> <span class="journal">Small</span>, 2019, 15, 1903323.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Research Profile</h2>
+      <p>
+        My work integrates materials design, biological interface regulation, and disease-oriented therapeutic evaluation. I am particularly interested in developing nanoscale and biohybrid systems that can convert pathological features of tumors into actionable therapeutic responses, with an emphasis on translationally relevant cancer treatment scenarios.
+      </p>
+    </section>
+
+    <footer>
+      © Tingting Cui · Academic homepage draft
+    </footer>
+  </main>
+</body>
+</html>
